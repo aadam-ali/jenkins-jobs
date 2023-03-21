@@ -9,12 +9,12 @@ import jenkins.jenkinsjobs.steps.Step
 class JobBuilder {
   String name
   String description
-  Step script = null
+  List<Step> steps = []
 
-  JobBuilder(String name, String description, Step script) {
+  JobBuilder(String name, String description, List<Step> steps) {
     this.name = name
     this.description = description
-    this.script = script
+    this.steps = steps
   }
 
   JobBuilder(String name, String description) {
@@ -22,17 +22,22 @@ class JobBuilder {
     this.description = description
   }
 
-  JobBuilder withShellStep(Step script) {
-    this.script = script
+  JobBuilder withStep(Step step) {
+    this.steps.add(step)
     this
-  } 
+  }
+
+  JobBuilder withSteps(List<Step> steps) {
+    this.steps.addAll(steps)
+    this
+  }
 
   Job build(DslFactory factory) {
     factory.freeStyleJob(this.name) {
-      it.description this.description
+      description(this.description)
       
-      if (this.script) {
-        steps(this.script.toDsl())
+      this.steps.each {
+        steps(it.toDsl())
       }
     }
   }

@@ -17,9 +17,7 @@ class ShellStep implements Step {
 
     Closure toDsl() {
         return {
-            shell {
-                command(this.script)
-            }
+            shell(this.script)
         }
     }
 }

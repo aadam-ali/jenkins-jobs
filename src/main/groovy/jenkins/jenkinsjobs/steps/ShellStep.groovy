@@ -15,7 +15,7 @@ class ShellStep implements Step {
         new ShellStep(script)
     }
 
-    Closure toDsl() {
+    def toDsl() {
         return {
             shell(this.script)
         }
